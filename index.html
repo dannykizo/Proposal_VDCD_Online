@@ -7719,8 +7719,8 @@ body.beyond-hero .nav-links.open { display: none !important; }
   --section-rgb: var(--vdcd-blue-rgb);
   --signature-rgb: var(--vdcd-blue-rgb);
   --signature-rgb-2: var(--vdcd-red-rgb);
-  --signature-code: "03";
-  --signature-label: "HỆ SINH THÁI";
+  --signature-code: "TƯ LIỆU";
+  --signature-label: "THƯƠNG HIỆU";
 }
 #nang-luc,
 [data-theme="light"] #nang-luc {
@@ -7729,7 +7729,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
   --section-rgb: var(--vdcd-blue-rgb);
   --signature-rgb: var(--vdcd-blue-rgb);
   --signature-rgb-2: var(--vdcd-red-rgb);
-  --signature-code: "04";
+  --signature-code: "03";
   --signature-label: "NĂNG LỰC LÕI";
 }
 #thuc-trang,
@@ -7739,8 +7739,8 @@ body.beyond-hero .nav-links.open { display: none !important; }
   --section-rgb: var(--vdcd-blue-rgb);
   --signature-rgb: var(--vdcd-blue-rgb);
   --signature-rgb-2: var(--vdcd-gold-rgb);
-  --signature-code: "05";
-  --signature-label: "THỰC TRẠNG";
+  --signature-code: "04";
+  --signature-label: "BÀI TOÁN";
 }
 #giai-phap,
 [data-theme="light"] #giai-phap {
@@ -7749,7 +7749,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
   --section-rgb: var(--vdcd-red-rgb);
   --signature-rgb: var(--vdcd-red-rgb);
   --signature-rgb-2: var(--vdcd-blue-rgb);
-  --signature-code: "06";
+  --signature-code: "05";
   --signature-label: "GIẢI PHÁP";
 }
 #du-an,
@@ -8005,6 +8005,42 @@ body.beyond-hero .nav-links.open { display: none !important; }
     grid-column: 1 / -1;
   }
 }
+.presentation-deck .deck-pane-header[data-pane-label]::before {
+  content: attr(data-pane-label);
+}
+.deck-catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.deck-catalog-actions .btn {
+  min-height: 44px;
+  padding: 8px 13px;
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  html[data-theme="light"] #giai-phap .presentation-deck .deck-intro-slide.photo-slide > .photo-slide-copy {
+    order: 0;
+    padding-bottom: 24px;
+  }
+}
+.brand-appendix > summary {
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  min-height: 44px;
+  margin: 0 auto 24px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--bg-card);
+  font-weight: 700;
+  cursor: pointer;
+}
+.brand-appendix > summary:focus-visible {
+  outline: 2px solid var(--section-accent);
+  outline-offset: 3px;
+}
 </style>
 <link rel="stylesheet" href="_resources/css/presentation-photos.css?v=5">
 </head>
@@ -8033,7 +8069,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
     <ul class="nav-links" id="primaryNavigation">
       <li><a href="#trung-tam-cong-nghe">Trung tâm</a></li>
       <li><a href="#nang-luc">Năng lực</a></li>
-      <li><a href="#he-sinh-thai">Hệ sinh thái</a></li>
+      <li><a href="#he-sinh-thai">7 thương hiệu</a></li>
       <li><a href="#giai-phap">Giải pháp</a></li>
       <li><a href="#du-an">Dự án</a></li>
       <li><button class="standby-toggle" id="standbyToggle" type="button" title="Bật màn hình chờ" aria-pressed="false"><i class="fas fa-display" aria-hidden="true"></i><span>Màn hình chờ</span></button></li>
@@ -8173,9 +8209,9 @@ body.beyond-hero .nav-links.open { display: none !important; }
         <article class="deck-intro-slide reveal">
           <div class="deck-intro-kicker">01 · Corporate Legal</div>
           <h3>Nền tảng <span>pháp lý minh bạch</span></h3>
-          <p>Hồ sơ doanh nghiệp rõ ràng cùng các định hướng, chỉ đạo quốc gia về dữ liệu là nền tảng để VDCD Group đồng hành với cơ quan nhà nước, doanh nghiệp và các dự án quy mô lớn.</p>
+          <p>VDCD Group đăng ký doanh nghiệp lần đầu năm 2006. Có thể mở giấy chứng nhận và các văn bản định hướng về dữ liệu từ mục lục.</p>
         </article>
-        <article class="legal-slide legal-summary-slide reveal">
+        <article class="legal-slide legal-summary-slide reveal" data-deck-detail>
           <div>
             <div class="legal-kicker"><i class="fas fa-shield-halved" aria-hidden="true"></i> Hồ sơ doanh nghiệp</div>
             <h3>Công ty CP Tổng công ty Công nghệ Thiết kế Xây dựng Việt Nam</h3>
@@ -8252,14 +8288,14 @@ body.beyond-hero .nav-links.open { display: none !important; }
     <h2>Hệ thống <span class="highlight">12 trung tâm công nghệ</span></h2>
     <p class="section-sub">Mạng lưới trung tâm chuyên môn kết nối dữ liệu, thiết kế số, giám sát, AI, phần mềm, robot và truyền thông trong hệ sinh thái VDCD Group.</p>
   </div>
-  <div class="presentation-deck technology-centers-deck" data-deck data-next-section="#he-sinh-thai" data-next-label="Sang Hệ sinh thái" aria-label="Trình chiếu 12 trung tâm công nghệ VDCD Group">
+  <div class="presentation-deck technology-centers-deck" data-deck data-next-section="#nang-luc" data-next-label="Sang Năng lực công nghệ lõi" aria-label="Trình chiếu 12 trung tâm công nghệ VDCD Group">
     <div class="deck-viewport">
       <div class="deck-track technology-centers-track">
         <article class="deck-intro-slide tech-centers-intro reveal" data-slide-title="Hệ thống 12 trung tâm công nghệ">
           <div class="tech-centers-intro-copy">
             <div class="deck-intro-kicker">02 · Technology Centers</div>
             <h3>Hệ thống <span>12 trung tâm công nghệ</span></h3>
-            <p>Mỗi trung tâm đảm nhiệm một năng lực chuyên sâu, cùng kết nối trong hệ sinh thái công nghệ và dữ liệu thống nhất của VDCD Group.</p>
+            <p>12 trung tâm phối hợp từ khảo sát, thiết kế đến phát triển phần mềm và giám sát vận hành.</p>
           </div>
           <div class="tech-centers-mosaic" aria-hidden="true">
             <img src="_resources/images/12-trung-tam-cong-nghe-images/trung-tam-ban-do-so.jpg" alt="" loading="lazy" decoding="async">
@@ -8277,7 +8313,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
           </div>
         </article>
 
-        <article class="tech-center-slide reveal" data-slide-title="Trung tâm Bản đồ số">
+        <article class="tech-center-slide reveal" data-deck-detail data-slide-title="Trung tâm Bản đồ số">
           <div class="tech-center-media"><img src="_resources/images/12-trung-tam-cong-nghe-images/trung-tam-ban-do-so.jpg" width="768" height="431" alt="Thumbnail Trung tâm Bản đồ số" loading="lazy" decoding="async"></div>
           <div class="tech-center-slide-content">
             <span class="tech-center-index">01 / 12 · Trung tâm công nghệ</span>
@@ -8423,32 +8459,38 @@ body.beyond-hero .nav-links.open { display: none !important; }
 <!-- ═══════════ NĂNG LỰC LÕI ═══════════ -->
 <section class="section presentation-section has-deck-cover" id="nang-luc" data-scroll-chapter>
   <div class="section-header section-header-left reveal">
-    <div class="section-tag">04 · Core Capabilities</div>
+    <div class="section-tag">03 · Core Capabilities</div>
     <h2>Năng lực <span class="highlight">công nghệ lõi</span></h2>
     <p class="section-sub">Làm chủ chuỗi công nghệ từ thu thập dữ liệu hiện trường, mô hình hóa không gian đến phân tích AI và vận hành trên nền tảng số.</p>
   </div>
-  <div class="presentation-deck" data-deck data-next-section="#thuc-trang" data-next-label="Sang Thực trạng" aria-label="Trình chiếu năng lực công nghệ lõi">
+  <div class="presentation-deck" data-deck data-next-section="#thuc-trang" data-next-label="Sang Bài toán chuyển đổi số" aria-label="Trình chiếu năng lực công nghệ lõi">
     <div class="deck-viewport">
       <div class="caps-grid deck-track">
     <article class="deck-intro-slide reveal">
-      <div class="deck-intro-kicker">04 · Core Capabilities</div>
+      <div class="deck-intro-kicker">03 · Core Capabilities</div>
       <h3>Năng lực <span>công nghệ lõi</span></h3>
-      <p>Làm chủ chuỗi công nghệ từ thu thập dữ liệu hiện trường, mô hình hóa không gian đến phân tích AI và vận hành trên nền tảng số.</p>
+      <p>VDCD thu thập dữ liệu hiện trường, dựng mô hình số và đưa dữ liệu vào hệ thống quản lý, vận hành.</p>
+    </article>
+    <article class="cap-card reveal reveal-delay-2 has-slide-image" style="--slide-image:url(_resources/images/presentation/core-survey-uav.jpg)">
+      <div class="cap-card-top"><span class="cap-index">Thu thập dữ liệu</span><div class="cap-icon"><i class="fas fa-map-marked-alt"></i></div></div>
+      <h3>UAV &amp; Trắc địa số</h3>
+      <p>Bay khảo sát và quét 3D để tạo bản đồ, đám mây điểm và mô hình hiện trạng phục vụ đo đạc, kiểm kê và giám sát.</p>
+      <div class="cap-tags"><span>UAV Survey</span><span>Scan 3D</span></div>
     </article>
     <article class="cap-card cap-card-featured reveal reveal-delay-1 has-slide-image" data-photo-gallery="bim-gis" style="--slide-image:url(_resources/images/presentation/core-bim-gis.jpg)">
       <span class="cap-watermark" aria-hidden="true">BIM + GIS</span>
-      <div class="cap-card-top"><span class="cap-index">Năng lực công nghệ lõi</span><div class="cap-icon"><i class="fas fa-cubes"></i></div></div>
+      <div class="cap-card-top"><span class="cap-index">Mô hình hóa</span><div class="cap-icon"><i class="fas fa-cubes"></i></div></div>
       <h3>BIM &amp; GIS</h3>
-      <p>Tích hợp mô hình thông tin công trình với dữ liệu địa lý để quản lý xuyên suốt quy hoạch, thiết kế, thi công và vận hành trên một nền tảng thống nhất.</p>
-      <div class="cap-tags"><span>Quy hoạch đô thị</span><span>Hạ tầng</span><span>Dữ liệu không gian</span></div>
+      <p>Kết nối mô hình công trình với bản đồ để phối hợp quy hoạch, thiết kế và thi công. Digital Twin mở rộng mô hình sang mô phỏng và vận hành.</p>
+      <div class="cap-tags"><span>BIM</span><span>GIS</span><span>Digital Twin</span></div>
     </article>
-    <article class="cap-card reveal reveal-delay-2 has-slide-image" style="--slide-image:url(_resources/images/presentation/core-survey-uav.jpg)">
-      <div class="cap-card-top"><span class="cap-index">Năng lực công nghệ lõi</span><div class="cap-icon"><i class="fas fa-map-marked-alt"></i></div></div>
-      <h3>Trắc địa số</h3>
-      <p>Khảo sát bằng UAV, Scan 3D và xử lý đám mây điểm — rút ngắn thời gian thực địa, nâng cao độ chính xác.</p>
-      <div class="cap-tags"><span>UAV Survey</span><span>Scan 3D</span></div>
+    <article class="cap-card reveal reveal-delay-3 has-slide-image" style="--slide-image:url(_resources/images/presentation/core-data-platform.jpg)">
+      <div class="cap-card-top"><span class="cap-index">Quản lý và vận hành</span><div class="cap-icon"><i class="fas fa-code"></i></div></div>
+      <h3>Nền tảng dữ liệu &amp; AI</h3>
+      <p>Tập trung dữ liệu để tra cứu, theo dõi và báo cáo. AI hỗ trợ nhận diện hình ảnh, phân tích dữ liệu và cảnh báo theo nhu cầu vận hành.</p>
+      <div class="cap-tags"><span>Data Platform</span><span>Computer Vision</span></div>
     </article>
-    <article class="cap-card reveal reveal-delay-3 has-slide-image" style="--slide-image:url(_resources/images/presentation/core-ai-forest.jpg)">
+    <article class="cap-card reveal reveal-delay-3 has-slide-image" data-deck-detail style="--slide-image:url(_resources/images/presentation/core-ai-forest.jpg)">
       <div class="cap-card-top"><span class="cap-index">Năng lực công nghệ lõi</span><div class="cap-icon"><i class="fas fa-robot"></i></div></div>
       <h3>Trí tuệ nhân tạo (AI)</h3>
       <p>Nhận diện, phân loại và phân tích dữ liệu quy mô lớn phục vụ nông – lâm nghiệp, địa chính và tự động hóa quy trình.</p>
@@ -8466,12 +8508,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
       <p>Bản sao số 3D phục vụ mô phỏng vận hành, quy hoạch, bảo tồn di sản và quản lý đô thị thông minh.</p>
       <div class="cap-tags"><span>Mô phỏng</span><span>Vận hành số</span></div>
     </article>
-    <article class="cap-card reveal reveal-delay-3 has-slide-image" style="--slide-image:url(_resources/images/presentation/core-data-platform.jpg)">
-      <div class="cap-card-top"><span class="cap-index">Năng lực công nghệ lõi</span><div class="cap-icon"><i class="fas fa-code"></i></div></div>
-      <h3>Nền tảng &amp; phần mềm</h3>
-      <p>Phát triển hệ thống quản lý và nền tảng dữ liệu chuyên biệt, sẵn sàng tích hợp theo nhu cầu doanh nghiệp và chính quyền.</p>
-      <div class="cap-tags"><span>Data Platform</span><span>System Integration</span></div>
-    </article>
       </div>
     </div>
     <div class="deck-controls">
@@ -8486,90 +8522,22 @@ body.beyond-hero .nav-links.open { display: none !important; }
   </div>
 </section>
 
-<!-- ═══════════ HỆ SINH THÁI ═══════════ -->
-<section class="eco-section has-deck-cover" id="he-sinh-thai" data-scroll-chapter>
-  <div class="eco-layout">
-    <div class="eco-intro reveal">
-      <div class="section-header section-header-left">
-        <div class="section-tag">03 · Ecosystem</div>
-        <h2>Hệ sinh thái <span class="highlight">7 thương hiệu</span></h2>
-        <p class="section-sub">Mỗi thương hiệu giải quyết một mắt xích chuyên sâu, cùng vận hành trên nền tảng dữ liệu, đội ngũ và năng lực công nghệ thống nhất của VDCD Group.</p>
-      </div>
-    </div>
-    <div class="presentation-deck" data-deck data-next-section="#nang-luc" data-next-label="Sang Năng lực công nghệ lõi" aria-label="Trình chiếu hệ sinh thái thương hiệu">
-      <div class="deck-viewport">
-        <div class="eco-grid deck-track">
-      <article class="deck-intro-slide reveal">
-        <div class="deck-intro-kicker">03 · Ecosystem</div>
-        <h3>Hệ sinh thái <span>7 thương hiệu</span></h3>
-        <p>Mỗi thương hiệu giải quyết một mắt xích chuyên sâu, cùng vận hành trên nền tảng dữ liệu, đội ngũ và năng lực công nghệ thống nhất của VDCD Group.</p>
-      </article>
-      <article class="eco-card reveal reveal-delay-2 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-timelapse.jpg)">
-        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-camera"></i></span><span class="eco-number">Hệ sinh thái</span></div>
-        <h4>Auto Timelapse</h4><p>Giám sát công trình liên tục và tự động hóa quy trình sản xuất nội dung timelapse.</p>
-        <a href="https://www.youtube.com/watch?v=sI3cPAA-sZY" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
-      </article>
-      <article class="eco-card reveal reveal-delay-3 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-auto-agri.jpg)">
-        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-seedling"></i></span><span class="eco-number">Hệ sinh thái</span></div>
-        <h4>Auto Agri</h4><p>Nông nghiệp thông minh, giám sát mùa vụ và truy xuất nguồn gốc trên nền tảng số.</p>
-        <a href="https://www.youtube.com/watch?v=DvngVh8DLL8" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
-      </article>
-      <article class="eco-card reveal reveal-delay-1 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-vietflycam.jpg)">
-        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-helicopter"></i></span><span class="eco-number">Hệ sinh thái</span></div>
-        <h4>Vietflycam</h4><p>Nền tảng UAV và hình ảnh trên không phục vụ khảo sát, truyền thông và giám sát.</p>
-        <a href="https://www.youtube.com/watch?v=wFZVHn0mEr4" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
-      </article>
-      <article class="eco-card reveal reveal-delay-2 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-drone-cleaning.jpg)">
-        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-broom"></i></span><span class="eco-number">Hệ sinh thái</span></div>
-        <h4>Drone Cleaning</h4><p>Giải pháp vệ sinh mặt ngoài công trình bằng drone, giảm tiếp cận vị trí nguy hiểm.</p>
-        <a href="https://www.youtube.com/watch?v=7WMwvPO59Eg" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
-      </article>
-      <article class="eco-card reveal reveal-delay-3 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-trac-dia-so.jpg)">
-        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-ruler-combined"></i></span><span class="eco-number">Hệ sinh thái</span></div>
-        <h4>Trắc địa số</h4><p>Đo đạc, xử lý dữ liệu không gian, Scan 3D và thành lập mô hình hiện trạng số.</p>
-        <a href="https://www.youtube.com/watch?v=57vldVfK6tc" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
-      </article>
-      <article class="eco-card reveal reveal-delay-1 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-smartscale.jpg)">
-        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-scale-balanced"></i></span><span class="eco-number">Hệ sinh thái</span></div>
-        <h4>Smartscale</h4><p>Số hóa quản lý trạm cân, đồng bộ dữ liệu và nâng cao tính minh bạch vận hành.</p>
-        <a href="https://youtu.be/33wcp8Y9jEw?si=z1I3QJM8ReYrlNdV" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
-      </article>
-      <article class="eco-card reveal reveal-delay-2 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-bimv.jpg)">
-        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-building"></i></span><span class="eco-number">Hệ sinh thái</span></div>
-        <h4>BIMV</h4><p>Tư vấn BIM, khảo sát và thiết kế số phục vụ toàn bộ vòng đời công trình.</p>
-        <a href="https://youtu.be/OVgQrBGY3dU?si=xiB_boK9foSRl2tZ" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
-      </article>
-        </div>
-      </div>
-      <div class="deck-controls">
-        <button class="deck-nav deck-prev" type="button" aria-label="Xem slide trước"><i class="fas fa-arrow-left"></i><span>Trước</span></button>
-        <div class="deck-status" aria-live="polite">
-          <span class="deck-counter"><strong data-deck-current>01</strong><span>/</span><span data-deck-total>08</span></span>
-          <span class="deck-progress-track" aria-hidden="true"><span data-deck-progress></span></span>
-          <span class="deck-key-hint">↑ ↓ / PgUp PgDn đổi slide</span>
-        </div>
-        <button class="deck-nav deck-next" type="button" aria-label="Xem slide tiếp theo"><span data-deck-next-text>Tiếp theo</span><i class="fas fa-arrow-right"></i></button>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ═══════════ THỰC TRẠNG CHUYỂN ĐỔI SỐ ═══════════ -->
 <section class="section presentation-section has-deck-cover" id="thuc-trang" data-scroll-chapter>
   <div class="section-header section-header-left reveal">
-    <div class="section-tag">05 · Current State</div>
-    <h2>Thực trạng công tác <span class="highlight">chuyển đổi số hiện nay chưa được tập trung</span></h2>
-    <p class="section-sub">Chuyển đổi số đang mở ra nhiều cơ hội, đồng thời đặt ra nhu cầu kết nối quy trình, dữ liệu, nguồn lực và chiến lược thành một hệ thống thống nhất.</p>
+    <div class="section-tag">04 · Current State</div>
+    <h2><span class="highlight">Bài toán chuyển đổi số</span></h2>
+    <p class="section-sub">Kết nối dữ liệu, đồng bộ quy trình và chọn ưu tiên đầu tư theo nguồn lực.</p>
   </div>
-  <div class="presentation-deck" data-deck data-next-section="#giai-phap" data-next-label="Sang Giải pháp" aria-label="Trình chiếu thực trạng chuyển đổi số">
+  <div class="presentation-deck" data-deck data-next-section="#giai-phap" data-next-label="Sang Giải pháp" aria-label="Trình chiếu bài toán chuyển đổi số">
     <div class="deck-viewport">
       <div class="deck-track issues-track">
         <article class="deck-intro-slide reveal">
-          <div class="deck-intro-kicker">05 · Current State</div>
-          <h3>Thực trạng công tác <span>chuyển đổi số hiện nay chưa được tập trung</span></h3>
-          <p>Nhận diện đúng thực trạng là bước đầu để lựa chọn giải pháp đúng, phù hợp với nhu cầu, nguồn lực và mục tiêu của từng đơn vị.</p>
+          <div class="deck-intro-kicker">04 · Current State</div>
+          <h3>Bài toán <span>chuyển đổi số</span></h3>
+          <p>Khi dữ liệu nằm rải rác và quy trình giữa các bộ phận chưa đồng bộ, cần thống nhất dữ liệu dùng chung, xác định việc ưu tiên và triển khai theo nguồn lực.</p>
         </article>
-        <article class="issue-card reveal has-slide-image" style="--slide-image:url(_resources/images/presentation/core-data-platform.jpg)">
+        <article class="issue-card reveal has-slide-image" data-deck-detail style="--slide-image:url(_resources/images/presentation/core-data-platform.jpg)">
           <div class="issue-kicker">THỰC TRẠNG QUY TRÌNH</div><span class="issue-icon"><i class="fas fa-file-pen" aria-hidden="true"></i></span>
           <h3>Quy trình cần được đồng bộ</h3>
           <p>Tại nhiều đơn vị, một số khâu phê duyệt và xử lý vẫn được thực hiện qua văn bản, giấy tờ; dữ liệu giữa các phòng ban đang trong quá trình kết nối và đồng bộ.</p>
@@ -8610,7 +8578,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
 <!-- ═══════════ GIẢI PHÁP ═══════════ -->
 <section class="section presentation-section has-deck-cover" id="giai-phap" data-scroll-chapter>
   <div class="section-header section-header-left reveal">
-    <div class="section-tag">06 · Industry Solutions</div>
+    <div class="section-tag">05 · Industry Solutions</div>
     <h2>Giải pháp theo <span class="highlight">lĩnh vực</span></h2>
     <p class="section-sub">“Chúng tôi mong muốn được lắng nghe những khó khăn, nhu cầu và mục tiêu thực tế của Quý đơn vị. Khi hiểu đúng vấn đề, VDCD sẽ đề xuất giải pháp phù hợp và hiệu quả nhất.”</p>
   </div>
@@ -8618,11 +8586,15 @@ body.beyond-hero .nav-links.open { display: none !important; }
     <div class="deck-viewport">
       <div class="solutions-grid deck-track">
     <article class="deck-intro-slide reveal">
-      <div class="deck-intro-kicker">06 · Industry Solutions</div>
+      <div class="deck-intro-kicker">05 · Industry Solutions</div>
       <h3>Giải pháp theo <span>lĩnh vực</span></h3>
-      <p>“Chúng tôi mong muốn được lắng nghe những khó khăn, nhu cầu và mục tiêu thực tế của Quý đơn vị. Khi hiểu đúng vấn đề, VDCD sẽ đề xuất giải pháp phù hợp và hiệu quả nhất.”</p>
+      <p>Một nền dữ liệu dùng chung, hai ví dụ triển khai: quản lý đất đai và vận hành khu công nghiệp.</p>
+      <div class="deck-catalog-actions" aria-label="Danh mục chuyên đề">
+        <button class="btn btn-outline" type="button" data-solution-catalog="government">Giải pháp cho cơ quan nhà nước</button>
+        <button class="btn btn-outline" type="button" data-solution-catalog="business">Giải pháp cho doanh nghiệp</button>
+      </div>
     </article>
-    <article class="sol-card reveal has-slide-image" style="--slide-image:url(_resources/images/presentation/solution-agriculture.jpg)">
+    <article class="sol-card reveal has-slide-image" data-deck-detail style="--slide-image:url(_resources/images/presentation/solution-agriculture.jpg)">
       <span class="sol-number">GIẢI PHÁP</span><span class="icon"><i class="fas fa-leaf"></i></span>
       <h4>Nông nghiệp &amp; Lâm nghiệp</h4><p>Giải pháp số hóa hiện trạng bằng UAV/GIS, giám sát mùa vụ, kiểm kê rừng và kết nối dữ liệu truy xuất phục vụ quản lý tập trung.</p>
       <div class="sol-tags"><span>UAV Mapping</span><span>AI kiểm đếm</span><span>Truy xuất</span></div>
@@ -8715,7 +8687,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
 <!-- ═══════════ CASE STUDIES ═══════════ -->
 <section class="section" id="du-an" data-scroll-chapter>
   <div class="section-header reveal">
-    <div class="section-tag">07 · Case Studies</div>
+    <div class="section-tag">06 · Case Studies</div>
     <h2>Dự án <span class="highlight">tiêu biểu</span></h2>
     <p class="section-sub">Hơn 500 dự án hoàn thành trên khắp cả nước — từ quy hoạch đô thị, chuyển đổi số đến bảo tồn di sản.</p>
   </div>
@@ -9012,6 +8984,76 @@ body.beyond-hero .nav-links.open { display: none !important; }
       </div>
     </div>
   </div>
+  <details class="brand-appendix" id="brandAppendix">
+    <summary>Xem 7 thương hiệu và video</summary>
+<!-- ═══════════ HỆ SINH THÁI ═══════════ -->
+<section class="eco-section has-deck-cover" id="he-sinh-thai">
+  <div class="eco-layout">
+    <div class="eco-intro reveal">
+      <div class="section-header section-header-left">
+        <div class="section-tag">Tư liệu thương hiệu</div>
+        <h2>Hệ sinh thái <span class="highlight">7 thương hiệu</span></h2>
+        <p class="section-sub">Chọn một thương hiệu trong mục lục để xem dịch vụ và video minh họa.</p>
+      </div>
+    </div>
+    <div class="presentation-deck" data-deck data-next-section="#lien-he" data-next-label="Về phần liên hệ" aria-label="Trình chiếu hệ sinh thái thương hiệu">
+      <div class="deck-viewport">
+        <div class="eco-grid deck-track">
+      <article class="deck-intro-slide reveal">
+        <div class="deck-intro-kicker">Tư liệu thương hiệu</div>
+        <h3>Hệ sinh thái <span>7 thương hiệu</span></h3>
+        <p>Chọn một thương hiệu trong mục lục để xem dịch vụ và video minh họa.</p>
+      </article>
+      <article class="eco-card reveal reveal-delay-2 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-timelapse.jpg)">
+        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-camera"></i></span><span class="eco-number">Hệ sinh thái</span></div>
+        <h4>Auto Timelapse</h4><p>Giám sát công trình liên tục và tự động hóa quy trình sản xuất nội dung timelapse.</p>
+        <a href="https://www.youtube.com/watch?v=sI3cPAA-sZY" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
+      </article>
+      <article class="eco-card reveal reveal-delay-3 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-auto-agri.jpg)">
+        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-seedling"></i></span><span class="eco-number">Hệ sinh thái</span></div>
+        <h4>Auto Agri</h4><p>Nông nghiệp thông minh, giám sát mùa vụ và truy xuất nguồn gốc trên nền tảng số.</p>
+        <a href="https://www.youtube.com/watch?v=DvngVh8DLL8" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
+      </article>
+      <article class="eco-card reveal reveal-delay-1 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-vietflycam.jpg)">
+        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-helicopter"></i></span><span class="eco-number">Hệ sinh thái</span></div>
+        <h4>Vietflycam</h4><p>Nền tảng UAV và hình ảnh trên không phục vụ khảo sát, truyền thông và giám sát.</p>
+        <a href="https://www.youtube.com/watch?v=wFZVHn0mEr4" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
+      </article>
+      <article class="eco-card reveal reveal-delay-2 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-drone-cleaning.jpg)">
+        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-broom"></i></span><span class="eco-number">Hệ sinh thái</span></div>
+        <h4>Drone Cleaning</h4><p>Giải pháp vệ sinh mặt ngoài công trình bằng drone, giảm tiếp cận vị trí nguy hiểm.</p>
+        <a href="https://www.youtube.com/watch?v=7WMwvPO59Eg" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
+      </article>
+      <article class="eco-card reveal reveal-delay-3 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-trac-dia-so.jpg)">
+        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-ruler-combined"></i></span><span class="eco-number">Hệ sinh thái</span></div>
+        <h4>Trắc địa số</h4><p>Đo đạc, xử lý dữ liệu không gian, Scan 3D và thành lập mô hình hiện trạng số.</p>
+        <a href="https://www.youtube.com/watch?v=57vldVfK6tc" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
+      </article>
+      <article class="eco-card reveal reveal-delay-1 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-smartscale.jpg)">
+        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-scale-balanced"></i></span><span class="eco-number">Hệ sinh thái</span></div>
+        <h4>Smartscale</h4><p>Số hóa quản lý trạm cân, đồng bộ dữ liệu và nâng cao tính minh bạch vận hành.</p>
+        <a href="https://youtu.be/33wcp8Y9jEw?si=z1I3QJM8ReYrlNdV" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
+      </article>
+      <article class="eco-card reveal reveal-delay-2 has-slide-image" style="--slide-image:url(_resources/images/presentation/eco-bimv.jpg)">
+        <div class="eco-card-head"><span class="eco-icon"><i class="fas fa-building"></i></span><span class="eco-number">Hệ sinh thái</span></div>
+        <h4>BIMV</h4><p>Tư vấn BIM, khảo sát và thiết kế số phục vụ toàn bộ vòng đời công trình.</p>
+        <a href="https://youtu.be/OVgQrBGY3dU?si=xiB_boK9foSRl2tZ" target="_blank" rel="noopener" class="eco-link"><i class="fab fa-youtube"></i> Xem năng lực <i class="fas fa-arrow-right"></i></a>
+      </article>
+        </div>
+      </div>
+      <div class="deck-controls">
+        <button class="deck-nav deck-prev" type="button" aria-label="Xem slide trước"><i class="fas fa-arrow-left"></i><span>Trước</span></button>
+        <div class="deck-status" aria-live="polite">
+          <span class="deck-counter"><strong data-deck-current>01</strong><span>/</span><span data-deck-total>08</span></span>
+          <span class="deck-progress-track" aria-hidden="true"><span data-deck-progress></span></span>
+          <span class="deck-key-hint">↑ ↓ / PgUp PgDn đổi slide</span>
+        </div>
+        <button class="deck-nav deck-next" type="button" aria-label="Xem slide tiếp theo"><span data-deck-next-text>Tiếp theo</span><i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+  </details>
 </section>
 
 <section class="consultation-modal" id="consultationModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="consultationModalTitle">
@@ -9122,21 +9164,14 @@ if (prefersReducedMotion) {
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 }
 
-// Đưa Hệ sinh thái lên ngay sau 12 Trung tâm công nghệ.
-const technologyCentersSection = document.getElementById('trung-tam-cong-nghe');
-const ecosystemSection = document.getElementById('he-sinh-thai');
-if (technologyCentersSection && ecosystemSection) {
-  technologyCentersSection.after(ecosystemSection);
-}
-
-// Sắp xếp giải pháp theo mạch trình bày ưu tiên của lãnh đạo.
+// Đặt hai ví dụ trong mạch chính trước danh mục giải pháp để tra cứu.
 const solutionTrack = document.querySelector('#giai-phap .solutions-grid');
 if (solutionTrack) {
   const preferredSolutionOrder = [
-    'Nông nghiệp & Lâm nghiệp',
     'Quản lý đất đai',
-    'Đô thị thông minh',
     'Khu công nghiệp thông minh',
+    'Nông nghiệp & Lâm nghiệp',
+    'Đô thị thông minh',
     'Tài nguyên & Môi trường',
     'Điện & Năng lượng',
     'Khai khoáng',
@@ -9267,6 +9302,10 @@ presentationDecks.forEach((deck, deckIndex) => {
   const progress = deck.querySelector('[data-deck-progress]');
   const nextText = deck.querySelector('[data-deck-next-text]');
   if (!track || !slides.length || !previousButton || !nextButton) return;
+  // Người trình chiếu đi đến hạng mục kế tiếp ở cuối mạch chính.
+  // Các slide sau mốc này vẫn có thể mở và duyệt từ mục lục.
+  const detailStart = slides.findIndex(slide => slide.hasAttribute('data-deck-detail'));
+  const mainEnd = detailStart === -1 ? slides.length - 1 : detailStart - 1;
 
   let currentIndex = 0;
   let touchStartX = 0;
@@ -9305,6 +9344,9 @@ presentationDecks.forEach((deck, deckIndex) => {
   pane.setAttribute('aria-label', `Danh sách slide · ${sectionTitle}`);
   const paneHeader = document.createElement('div');
   paneHeader.className = 'deck-pane-header';
+  if (detailStart !== -1) {
+    paneHeader.dataset.paneLabel = mainEnd === 0 ? 'TƯ LIỆU CHI TIẾT' : 'SLIDE CHÍNH VÀ TƯ LIỆU';
+  }
   const paneHeading = document.createElement('strong');
   paneHeading.textContent = sectionTitle;
   paneHeader.append(paneHeading);
@@ -9321,7 +9363,8 @@ presentationDecks.forEach((deck, deckIndex) => {
     const thumbnail = document.createElement('button');
     thumbnail.className = 'deck-thumbnail';
     thumbnail.type = 'button';
-    thumbnail.setAttribute('aria-label', `Mở nội dung ${paneIndex + 1}: ${title}`);
+    const slideKind = slideIndex > mainEnd ? 'tư liệu' : 'slide';
+    thumbnail.setAttribute('aria-label', `Mở ${slideKind}: ${title}`);
     const number = document.createElement('span');
     number.className = 'deck-thumbnail-number';
     number.textContent = String(paneIndex + 1).padStart(2, '0');
@@ -9378,7 +9421,7 @@ presentationDecks.forEach((deck, deckIndex) => {
     });
     homeButton.hidden = currentIndex === 0;
 
-    const isFinalSlide = currentIndex === slides.length - 1;
+    const isFinalSlide = currentIndex === mainEnd || currentIndex === slides.length - 1;
     previousButton.disabled = currentIndex === 0;
     edgePrevious.disabled = currentIndex === 0;
     nextButton.classList.toggle('is-section-next', isFinalSlide);
@@ -9398,11 +9441,12 @@ presentationDecks.forEach((deck, deckIndex) => {
 
   function goNext() {
     lastActivePresentationDeck = deck;
-    if (currentIndex < slides.length - 1) {
+    if (currentIndex !== mainEnd && currentIndex < slides.length - 1) {
       renderSlide(currentIndex + 1);
       return;
     }
     const nextSection = document.querySelector(deck.dataset.nextSection);
+    nextSection?.querySelector('[data-deck]')?.presentationControls?.goToSlide(0);
     nextSection?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
   }
 
@@ -9477,11 +9521,11 @@ function getPresentationDeckInView() {
     })[0] || null;
 }
 
-const presentationSections = ['phap-ly', 'trung-tam-cong-nghe', 'he-sinh-thai', 'nang-luc', 'thuc-trang', 'giai-phap', 'du-an']
+const presentationSections = ['phap-ly', 'trung-tam-cong-nghe', 'nang-luc', 'thuc-trang', 'giai-phap', 'du-an']
   .map(id => document.getElementById(id))
   .filter(Boolean);
 
-const scrollChapters = ['home', 'gioi-thieu', 'phap-ly', 'trung-tam-cong-nghe', 'he-sinh-thai', 'nang-luc', 'thuc-trang', 'giai-phap', 'du-an', 'doi-tac', 'lien-he']
+const scrollChapters = ['home', 'gioi-thieu', 'phap-ly', 'trung-tam-cong-nghe', 'nang-luc', 'thuc-trang', 'giai-phap', 'du-an', 'doi-tac', 'lien-he']
   .map(id => document.getElementById(id))
   .filter(Boolean);
 
@@ -9777,6 +9821,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     e.preventDefault();
     const selector = a.getAttribute('href');
     const target = selector === '#' ? document.getElementById('home') : document.querySelector(selector);
+    if (selector === '#he-sinh-thai') target?.closest('details')?.setAttribute('open', '');
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     // Close mobile menu
     document.querySelector('.nav-links')?.classList.remove('open');
