@@ -2004,7 +2004,7 @@ body.showcase-video-active { overflow: hidden; }
 }
 
 /* ═══════════════════════════════════════
-   LEGAL, CONTENT MAP & CURRENT-STATE STORY
+   LEGAL & CURRENT-STATE STORY
    ═══════════════════════════════════════ */
 #phap-ly {
   --section-accent: #dc2626;
@@ -2013,20 +2013,6 @@ body.showcase-video-active { overflow: hidden; }
   background:
     radial-gradient(circle at 90% 14%, rgba(220,38,38,0.10), transparent 32%),
     var(--bg-primary);
-}
-#noi-dung {
-  --section-accent: #2563eb;
-  --section-accent2: #8b5cf6;
-  --section-rgb: 37, 99, 235;
-  width: 100%;
-  max-width: none;
-  min-height: 100svh;
-  padding: clamp(50px, 7vh, 86px) clamp(24px, 4vw, 72px);
-  scroll-margin-top: 0;
-  background:
-    radial-gradient(circle at 10% 16%, rgba(37,99,235,0.10), transparent 32%),
-    radial-gradient(circle at 88% 82%, rgba(139,92,246,0.09), transparent 34%),
-    var(--bg-secondary);
 }
 #thuc-trang {
   --section-accent: #0ea5e9;
@@ -2046,91 +2032,16 @@ body.showcase-video-active { overflow: hidden; }
   --section-accent2: #0f766e;
   --section-rgb: 3, 105, 161;
 }
-[data-theme="light"] #noi-dung {
-  --section-accent: #1d4ed8;
-  --section-accent2: #6d28d9;
-  --section-rgb: 29, 78, 216;
-}
-:is(#phap-ly, #noi-dung, #thuc-trang) .section-tag {
+:is(#phap-ly, #thuc-trang) .section-tag {
   border-color: rgba(var(--section-rgb), 0.34);
   color: var(--section-accent);
   background: rgba(var(--section-rgb), 0.10);
 }
-:is(#phap-ly, #noi-dung, #thuc-trang) h2 .highlight {
+:is(#phap-ly, #thuc-trang) h2 .highlight {
   background: linear-gradient(120deg, var(--section-accent), var(--section-accent2));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-.content-overview-inner {
-  width: min(1680px, 100%);
-  margin: 0 auto;
-}
-.content-overview-inner .section-header {
-  max-width: 1080px;
-  margin: 0 auto clamp(34px, 5vh, 58px);
-}
-.content-overview-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2vw, 28px);
-}
-.content-overview-card {
-  min-height: 240px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  overflow: hidden;
-  padding: clamp(28px, 3vw, 44px);
-  border: 1px solid rgba(var(--section-rgb), 0.24);
-  border-radius: 24px;
-  color: var(--text);
-  text-decoration: none;
-  background:
-    linear-gradient(135deg, rgba(var(--section-rgb), 0.12), transparent 58%),
-    var(--bg-card);
-  box-shadow: 0 20px 54px rgba(8,10,28,0.10);
-  transition: transform 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
-}
-.content-overview-card:hover,
-.content-overview-card:focus-visible {
-  transform: translateY(-6px);
-  border-color: rgba(var(--section-rgb), 0.65);
-  box-shadow: 0 26px 70px rgba(var(--section-rgb), 0.16);
-  outline: none;
-}
-.content-overview-number {
-  position: absolute;
-  top: 18px;
-  right: 24px;
-  color: rgba(var(--section-rgb), 0.16);
-  font: 900 clamp(56px, 5vw, 84px)/1 var(--font-heading);
-}
-.content-overview-card i {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 24px;
-  border-radius: 15px;
-  color: #fff;
-  background: linear-gradient(135deg, var(--section-accent), var(--section-accent2));
-  box-shadow: 0 12px 26px rgba(var(--section-rgb), 0.22);
-}
-.content-overview-card h3 {
-  position: relative;
-  margin-bottom: 10px;
-  font-family: var(--font-heading);
-  font-size: clamp(23px, 2vw, 31px);
-  line-height: 1.22;
-}
-.content-overview-card p {
-  position: relative;
-  color: var(--text-muted);
-  font-size: clamp(15px, 1vw, 17px);
-  line-height: 1.6;
 }
 
 .legal-slide,
@@ -2569,7 +2480,6 @@ body.consultation-modal-active { overflow: hidden; }
 }
 
 @media (max-width: 980px) {
-  .content-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .legal-summary-slide,
   .legal-document-slide { grid-template-columns: 1fr; }
   .legal-document-button { min-height: 520px; }
@@ -2577,8 +2487,6 @@ body.consultation-modal-active { overflow: hidden; }
 }
 @media (max-width: 700px) {
   .hero-meta { justify-content: center; }
-  .content-overview-grid { grid-template-columns: 1fr; }
-  .content-overview-card { min-height: 210px; }
   .legal-summary-slide { padding: 32px 26px 38px; }
   .legal-facts { grid-template-columns: 1fr; }
   .legal-document-slide { padding: 22px; }
@@ -3625,54 +3533,6 @@ body.standby-active { overflow: hidden; }
   50% { transform: scale(0.998); }
 }
 
-/* Presentation polish: larger contents map and an always-reachable slide pane. */
-#noi-dung {
-  padding: clamp(36px, 4.5vh, 56px) clamp(20px, 3vw, 56px);
-}
-.content-overview-inner {
-  width: min(1760px, 100%);
-}
-.content-overview-inner .section-header {
-  max-width: 1320px;
-  margin-bottom: clamp(28px, 3.6vh, 42px);
-}
-#noi-dung .section-header h2 {
-  font-size: clamp(46px, 5vw, 76px);
-}
-#noi-dung .section-sub {
-  max-width: 1100px;
-  margin-inline: auto;
-  font-size: clamp(19px, 1.3vw, 23px);
-  line-height: 1.55;
-}
-.content-overview-grid {
-  gap: clamp(20px, 1.7vw, 28px);
-}
-.content-overview-card {
-  min-height: clamp(250px, 26vh, 300px);
-  padding: clamp(32px, 2.7vw, 50px);
-}
-.content-overview-number {
-  top: 16px;
-  right: 22px;
-  font-size: clamp(72px, 6vw, 106px);
-}
-.content-overview-card i {
-  width: clamp(54px, 3.5vw, 64px);
-  height: clamp(54px, 3.5vw, 64px);
-  margin-bottom: clamp(22px, 2.2vh, 30px);
-  font-size: clamp(18px, 1.35vw, 24px);
-}
-.content-overview-card h3 {
-  margin-bottom: 12px;
-  font-size: clamp(27px, 2.15vw, 38px);
-}
-.content-overview-card p {
-  max-width: 92%;
-  font-size: clamp(17px, 1.18vw, 21px);
-  line-height: 1.55;
-}
-
 .deck-pane-toggle {
   position: absolute;
   top: clamp(16px, 1.7vw, 26px);
@@ -3809,7 +3669,6 @@ body.standby-active { overflow: hidden; }
 
 @media (max-width: 800px) {
   .hero-scroll-indicator { display: none; }
-  .content-overview-card p { max-width: 100%; }
   .deck-pane-toggle { width: 44px; height: 44px; border-radius: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -4085,19 +3944,6 @@ body.standby-active { overflow: hidden; }
   -webkit-line-clamp: 3;
 }
 
-/* Bản đồ nội dung chỉ còn bốn nhóm trọng tâm. */
-#noi-dung {
-  min-height: 100svh;
-  display: grid;
-  align-items: center;
-}
-.content-overview-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.content-overview-card {
-  min-height: clamp(270px, 30vh, 340px);
-}
-
 /* Liên hệ tập trung ở giữa; biểu mẫu chỉ mở khi người xem chủ động bấm nút. */
 .contact-grid {
   width: min(1420px, 100%);
@@ -4189,9 +4035,7 @@ body.standby-active { overflow: hidden; }
     transform: none;
   }
   .has-deck-cover .presentation-deck .sol-number { left: 28px; top: 32px; }
-  .content-overview-grid,
   .contact-details { grid-template-columns: 1fr; }
-  .content-overview-card { min-height: 230px; }
 }
 
 /* ═══════════════════════════════════════
@@ -6492,101 +6336,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
 .hero.hero-minimal .hero-wordmark-group::before { top: 0; }
 .hero.hero-minimal .hero-wordmark-group::after { bottom: 0; }
 
-/* Bản đồ nội dung: số lớn ở vùng đỏ, thông tin rõ trong vùng xanh. */
-.content-overview-card {
-  display: grid;
-  grid-template-columns: clamp(92px, 24%, 180px) minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  align-content: center;
-  justify-content: initial;
-  column-gap: clamp(22px, 2.2vw, 38px);
-  overflow: hidden;
-  background:
-    linear-gradient(90deg, rgba(239,68,68,0.105) 0 29%, rgba(37,99,235,0.075) 29% 100%),
-    var(--bg-card);
-}
-.content-overview-card::after {
-  content: "";
-  position: absolute;
-  top: 12%;
-  bottom: 12%;
-  left: 29%;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(var(--section-rgb),0.32), transparent);
-  pointer-events: none;
-}
-.content-overview-card > * { position: relative; z-index: 1; }
-.content-overview-card i { display: none; }
-.content-overview-number {
-  position: relative;
-  inset: auto;
-  grid-column: 1;
-  grid-row: 1 / 3;
-  align-self: center;
-  justify-self: center;
-  color: rgba(220,38,38,0.72);
-  font-size: clamp(92px, 7.2vw, 148px);
-  line-height: 0.82;
-  letter-spacing: -0.09em;
-  text-shadow: 0 12px 30px rgba(185,28,28,0.12);
-}
-.content-overview-card h3 {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: end;
-  margin: 0 0 10px;
-  padding-left: clamp(20px, 1.7vw, 32px);
-  color: color-mix(in srgb, #2563eb 74%, var(--text) 26%);
-  font-size: clamp(27px, 2.05vw, 38px);
-}
-.content-overview-card p {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: start;
-  max-width: 100%;
-  margin: 0;
-  padding-left: clamp(20px, 1.7vw, 32px);
-  font-size: clamp(16px, 1.08vw, 20px);
-  font-weight: 560;
-  line-height: 1.5;
-}
-
-/* Giữ trọn màn Nội dung trình bày chính trong đúng một nhịp cuộn. */
-@media (min-width: 901px) {
-  #noi-dung {
-    height: 100svh;
-    min-height: 100svh;
-    overflow: hidden;
-    padding: clamp(16px, 2.2vh, 26px) clamp(22px, 3vw, 56px);
-  }
-  .content-overview-inner {
-    height: 100%;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: clamp(18px, 2.5vh, 28px);
-  }
-  .content-overview-inner .section-header {
-    margin: 0 auto;
-  }
-  #noi-dung .section-header h2 {
-    margin-bottom: clamp(8px, 1.2vh, 14px);
-    font-size: clamp(44px, 4.3vw, 66px);
-    line-height: 1.03;
-  }
-  #noi-dung .section-sub {
-    font-size: clamp(17px, 1.15vw, 21px);
-    line-height: 1.48;
-  }
-  .content-overview-grid {
-    min-height: 0;
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-  }
-  .content-overview-card {
-    min-height: 0;
-    padding: clamp(20px, 2.2vw, 34px);
-  }
-}
-
 /* Đưa phần nội dung Thực trạng và Giải pháp lên vùng nhìn chính. */
 @media (min-width: 901px) {
   #thuc-trang .presentation-deck .issue-card,
@@ -6659,50 +6408,12 @@ body.beyond-hero .nav-links.open { display: none !important; }
 
 @media (max-width: 900px) {
   .hero.hero-minimal .hero-wordmark { top: -3svh; }
-  #noi-dung {
-    min-height: auto;
-    overflow: visible;
-  }
-  .content-overview-card {
-    grid-template-columns: 84px minmax(0, 1fr);
-    min-height: 190px;
-    padding: 24px 20px;
-    column-gap: 20px;
-  }
-  .content-overview-card::after { left: 30%; }
-  .content-overview-number { font-size: clamp(60px, 11vw, 86px); }
-  .content-overview-card h3 {
-    padding-left: 14px;
-    font-size: clamp(23px, 4.4vw, 31px);
-  }
-  .content-overview-card p {
-    padding-left: 14px;
-    font-size: clamp(15px, 2.5vw, 18px);
-  }
 }
 @media (max-width: 560px) {
   .back-to-top {
     left: 12px !important;
     right: auto !important;
     bottom: 16px;
-  }
-  .content-overview-card {
-    grid-template-columns: 68px minmax(0, 1fr);
-    min-height: 176px;
-    padding: 22px 16px;
-    column-gap: 15px;
-  }
-  .content-overview-card::after { left: 29%; }
-  .content-overview-number { font-size: 58px; }
-  .content-overview-card h3 {
-    margin-bottom: 7px;
-    padding-left: 9px;
-    font-size: clamp(21px, 6vw, 27px);
-  }
-  .content-overview-card p {
-    padding-left: 9px;
-    font-size: 14px;
-    line-height: 1.45;
   }
 }
 
@@ -7602,7 +7313,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
   --vdcd-blue-rgb: 57, 166, 194;
   --vdcd-gold: #d2aa68;
   --vdcd-gold-rgb: 210, 170, 104;
-  --projector-number: rgba(239, 75, 80, 0.46);
   --projector-watermark: rgba(57, 166, 194, 0.34);
   --section-wash: 0.14;
   --section-wash-soft: 0.10;
@@ -7633,7 +7343,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
   --vdcd-blue-rgb: 7, 94, 126;
   --vdcd-gold: #9b7134;
   --vdcd-gold-rgb: 155, 113, 52;
-  --projector-number: rgba(200, 30, 36, 0.48);
   --projector-watermark: rgba(7, 94, 126, 0.32);
   --section-wash: 0.075;
   --section-wash-soft: 0.052;
@@ -7680,7 +7389,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
   .company-overview,
   #phap-ly,
   #trung-tam-cong-nghe,
-  #noi-dung,
   #nang-luc,
   #he-sinh-thai,
   #thuc-trang,
@@ -7710,7 +7418,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
 
 :is(
   #trung-tam-cong-nghe,
-  #noi-dung,
   #he-sinh-thai,
   #du-an,
   .partners-section
@@ -7780,7 +7487,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
 .presentation-section .section-sub,
 .eco-section .section-sub,
 .company-overview-lead,
-.content-overview-card p,
 .has-deck-cover .presentation-deck :is(.cap-card, .eco-card, .sol-card, .issue-card) > p,
 .deck-intro-slide > p,
 .tech-center-slide p {
@@ -7798,11 +7504,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
   opacity: 1 !important;
   font-weight: 850;
   text-shadow: none;
-}
-.content-overview-number {
-  color: var(--projector-number);
-  opacity: 1;
-  text-shadow: 0 12px 28px rgba(var(--vdcd-red-rgb),0.16);
 }
 .presentation-deck .cap-watermark {
   color: var(--projector-watermark);
@@ -7825,24 +7526,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
 .company-overview .stat-item .num {
   color: var(--vdcd-blue);
   filter: drop-shadow(0 0 11px rgba(var(--vdcd-blue-rgb),0.16));
-}
-
-/* Bản đồ nội dung cũng quay về hai màu nhận diện thay vì đỏ / tím rời rạc. */
-.content-overview-card {
-  background:
-    linear-gradient(
-      90deg,
-      rgba(var(--vdcd-red-rgb),0.15) 0 29%,
-      rgba(var(--vdcd-blue-rgb),0.09) 29% 100%
-    ),
-    var(--bg-card);
-  border-color: rgba(var(--vdcd-blue-rgb),0.34);
-}
-.content-overview-card::after {
-  background: linear-gradient(180deg, transparent, rgba(var(--vdcd-red-rgb),0.48), transparent);
-}
-.content-overview-card h3 {
-  color: color-mix(in srgb, var(--vdcd-blue) 78%, var(--text) 22%);
 }
 
 /* Lớp ảnh có màu phủ tương ứng từng theme để phần chữ luôn rõ trên máy chiếu. */
@@ -7947,7 +7630,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
   .company-overview,
   #phap-ly,
   #trung-tam-cong-nghe,
-  #noi-dung,
   #nang-luc,
   #he-sinh-thai,
   #thuc-trang,
@@ -7967,7 +7649,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
 
 [data-theme="light"] :is(
   #trung-tam-cong-nghe,
-  #noi-dung,
   #he-sinh-thai,
   #du-an,
   .partners-section
@@ -8041,14 +7722,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
   --signature-code: "03";
   --signature-label: "HỆ SINH THÁI";
 }
-#noi-dung,
-[data-theme="light"] #noi-dung {
-  --section-accent: var(--vdcd-red);
-  --section-accent2: var(--vdcd-blue);
-  --section-rgb: var(--vdcd-red-rgb);
-  --signature-rgb: var(--vdcd-red-rgb);
-  --signature-rgb-2: var(--vdcd-blue-rgb);
-}
 #nang-luc,
 [data-theme="light"] #nang-luc {
   --section-accent: var(--vdcd-blue);
@@ -8056,7 +7729,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
   --section-rgb: var(--vdcd-blue-rgb);
   --signature-rgb: var(--vdcd-blue-rgb);
   --signature-rgb-2: var(--vdcd-red-rgb);
-  --signature-code: "05";
+  --signature-code: "04";
   --signature-label: "NĂNG LỰC LÕI";
 }
 #thuc-trang,
@@ -8066,7 +7739,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
   --section-rgb: var(--vdcd-blue-rgb);
   --signature-rgb: var(--vdcd-blue-rgb);
   --signature-rgb-2: var(--vdcd-gold-rgb);
-  --signature-code: "06";
+  --signature-code: "05";
   --signature-label: "THỰC TRẠNG";
 }
 #giai-phap,
@@ -8076,7 +7749,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
   --section-rgb: var(--vdcd-red-rgb);
   --signature-rgb: var(--vdcd-red-rgb);
   --signature-rgb-2: var(--vdcd-blue-rgb);
-  --signature-code: "07";
+  --signature-code: "06";
   --signature-label: "GIẢI PHÁP";
 }
 #du-an,
@@ -8214,19 +7887,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
 }
 
 /* Những chương không dùng deck vẫn có nhịp nhận diện riêng. */
-#noi-dung .content-overview-card:nth-child(odd) {
-  box-shadow:
-    inset 5px 0 0 rgba(var(--vdcd-red-rgb), 0.72),
-    0 24px 60px rgba(4, 8, 22, 0.10);
-}
-#noi-dung .content-overview-card:nth-child(even) {
-  box-shadow:
-    inset 5px 0 0 rgba(var(--vdcd-blue-rgb), 0.72),
-    0 24px 60px rgba(4, 8, 22, 0.10);
-}
-#noi-dung .content-overview-card:nth-child(even) .content-overview-number {
-  color: rgba(var(--vdcd-blue-rgb), 0.45);
-}
 #du-an .case-card {
   border-color: rgba(var(--vdcd-gold-rgb), 0.28);
   box-shadow:
@@ -8284,20 +7944,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 3.5%, #000 96.5%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 3.5%, #000 96.5%, transparent);
   }
-}
-
-#noi-dung .content-overview-number {
-  color: color-mix(in srgb, var(--vdcd-red) 88%, var(--text) 12%);
-  opacity: 1;
-  text-shadow:
-    0 10px 24px rgba(var(--vdcd-red-rgb), 0.22),
-    0 0 1px currentColor;
-}
-#noi-dung .content-overview-card:nth-child(even) .content-overview-number {
-  color: color-mix(in srgb, var(--vdcd-blue) 86%, var(--text) 14%);
-  text-shadow:
-    0 10px 24px rgba(var(--vdcd-blue-rgb), 0.22),
-    0 0 1px currentColor;
 }
 
 /* Overview metrics: quy mô tổ chức ở hàng trên, kết quả thị trường ở hàng dưới. */
@@ -8764,22 +8410,6 @@ body.beyond-hero .nav-links.open { display: none !important; }
   </div>
 </section>
 
-<!-- ═══════════ NỘI DUNG TRÌNH BÀY CHÍNH ═══════════ -->
-<section class="section content-overview-section" id="noi-dung" data-scroll-chapter>
-  <div class="content-overview-inner">
-    <div class="section-header reveal">
-      <div class="section-tag">04 · Presentation Map</div>
-      <h2>Nội dung <span class="highlight">trình bày chính</span></h2>
-    </div>
-    <div class="content-overview-grid">
-      <a class="content-overview-card reveal" href="#nang-luc"><span class="content-overview-number">01</span><h3>Năng lực công nghệ lõi</h3><p>BIM, GIS, UAV, AI, Digital Twin và các nền tảng phần mềm chuyên biệt.</p></a>
-      <a class="content-overview-card reveal" href="#he-sinh-thai"><span class="content-overview-number">02</span><h3>Hệ sinh thái thương hiệu</h3><p>Bảy thương hiệu chuyên sâu cùng vận hành trên một nền tảng năng lực thống nhất.</p></a>
-      <a class="content-overview-card reveal" href="#thuc-trang"><span class="content-overview-number">03</span><h3>Thực trạng chuyển đổi số</h3><p>Nhận diện nhu cầu kết nối quy trình, dữ liệu, nguồn lực và lộ trình triển khai.</p></a>
-      <a class="content-overview-card reveal" href="#giai-phap"><span class="content-overview-number">04</span><h3>Giải pháp theo lĩnh vực</h3><p>Những hướng triển khai phù hợp với bài toán thực tế của từng ngành và đơn vị.</p></a>
-    </div>
-  </div>
-</section>
-
 <section class="document-modal" id="documentModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="documentModalTitle">
   <div class="document-dialog">
     <div class="overlay-toolbar">
@@ -8793,7 +8423,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
 <!-- ═══════════ NĂNG LỰC LÕI ═══════════ -->
 <section class="section presentation-section has-deck-cover" id="nang-luc" data-scroll-chapter>
   <div class="section-header section-header-left reveal">
-    <div class="section-tag">05 · Core Capabilities</div>
+    <div class="section-tag">04 · Core Capabilities</div>
     <h2>Năng lực <span class="highlight">công nghệ lõi</span></h2>
     <p class="section-sub">Làm chủ chuỗi công nghệ từ thu thập dữ liệu hiện trường, mô hình hóa không gian đến phân tích AI và vận hành trên nền tảng số.</p>
   </div>
@@ -8801,7 +8431,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
     <div class="deck-viewport">
       <div class="caps-grid deck-track">
     <article class="deck-intro-slide reveal">
-      <div class="deck-intro-kicker">05 · Core Capabilities</div>
+      <div class="deck-intro-kicker">04 · Core Capabilities</div>
       <h3>Năng lực <span>công nghệ lõi</span></h3>
       <p>Làm chủ chuỗi công nghệ từ thu thập dữ liệu hiện trường, mô hình hóa không gian đến phân tích AI và vận hành trên nền tảng số.</p>
     </article>
@@ -8866,7 +8496,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
         <p class="section-sub">Mỗi thương hiệu giải quyết một mắt xích chuyên sâu, cùng vận hành trên nền tảng dữ liệu, đội ngũ và năng lực công nghệ thống nhất của VDCD Group.</p>
       </div>
     </div>
-    <div class="presentation-deck" data-deck data-next-section="#noi-dung" data-next-label="Sang Nội dung chính" aria-label="Trình chiếu hệ sinh thái thương hiệu">
+    <div class="presentation-deck" data-deck data-next-section="#nang-luc" data-next-label="Sang Năng lực công nghệ lõi" aria-label="Trình chiếu hệ sinh thái thương hiệu">
       <div class="deck-viewport">
         <div class="eco-grid deck-track">
       <article class="deck-intro-slide reveal">
@@ -8927,7 +8557,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
 <!-- ═══════════ THỰC TRẠNG CHUYỂN ĐỔI SỐ ═══════════ -->
 <section class="section presentation-section has-deck-cover" id="thuc-trang" data-scroll-chapter>
   <div class="section-header section-header-left reveal">
-    <div class="section-tag">06 · Current State</div>
+    <div class="section-tag">05 · Current State</div>
     <h2>Thực trạng công tác <span class="highlight">chuyển đổi số hiện nay chưa được tập trung</span></h2>
     <p class="section-sub">Chuyển đổi số đang mở ra nhiều cơ hội, đồng thời đặt ra nhu cầu kết nối quy trình, dữ liệu, nguồn lực và chiến lược thành một hệ thống thống nhất.</p>
   </div>
@@ -8935,7 +8565,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
     <div class="deck-viewport">
       <div class="deck-track issues-track">
         <article class="deck-intro-slide reveal">
-          <div class="deck-intro-kicker">06 · Current State</div>
+          <div class="deck-intro-kicker">05 · Current State</div>
           <h3>Thực trạng công tác <span>chuyển đổi số hiện nay chưa được tập trung</span></h3>
           <p>Nhận diện đúng thực trạng là bước đầu để lựa chọn giải pháp đúng, phù hợp với nhu cầu, nguồn lực và mục tiêu của từng đơn vị.</p>
         </article>
@@ -8980,7 +8610,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
 <!-- ═══════════ GIẢI PHÁP ═══════════ -->
 <section class="section presentation-section has-deck-cover" id="giai-phap" data-scroll-chapter>
   <div class="section-header section-header-left reveal">
-    <div class="section-tag">07 · Industry Solutions</div>
+    <div class="section-tag">06 · Industry Solutions</div>
     <h2>Giải pháp theo <span class="highlight">lĩnh vực</span></h2>
     <p class="section-sub">“Chúng tôi mong muốn được lắng nghe những khó khăn, nhu cầu và mục tiêu thực tế của Quý đơn vị. Khi hiểu đúng vấn đề, VDCD sẽ đề xuất giải pháp phù hợp và hiệu quả nhất.”</p>
   </div>
@@ -8988,7 +8618,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
     <div class="deck-viewport">
       <div class="solutions-grid deck-track">
     <article class="deck-intro-slide reveal">
-      <div class="deck-intro-kicker">07 · Industry Solutions</div>
+      <div class="deck-intro-kicker">06 · Industry Solutions</div>
       <h3>Giải pháp theo <span>lĩnh vực</span></h3>
       <p>“Chúng tôi mong muốn được lắng nghe những khó khăn, nhu cầu và mục tiêu thực tế của Quý đơn vị. Khi hiểu đúng vấn đề, VDCD sẽ đề xuất giải pháp phù hợp và hiệu quả nhất.”</p>
     </article>
@@ -9085,7 +8715,7 @@ body.beyond-hero .nav-links.open { display: none !important; }
 <!-- ═══════════ CASE STUDIES ═══════════ -->
 <section class="section" id="du-an" data-scroll-chapter>
   <div class="section-header reveal">
-    <div class="section-tag">08 · Case Studies</div>
+    <div class="section-tag">07 · Case Studies</div>
     <h2>Dự án <span class="highlight">tiêu biểu</span></h2>
     <p class="section-sub">Hơn 500 dự án hoàn thành trên khắp cả nước — từ quy hoạch đô thị, chuyển đổi số đến bảo tồn di sản.</p>
   </div>
@@ -9492,8 +9122,7 @@ if (prefersReducedMotion) {
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 }
 
-// Đưa Hệ sinh thái lên ngay sau 12 Trung tâm công nghệ mà không làm thay đổi
-// thứ tự bốn nội dung trong bản đồ "Nội dung trình bày chính".
+// Đưa Hệ sinh thái lên ngay sau 12 Trung tâm công nghệ.
 const technologyCentersSection = document.getElementById('trung-tam-cong-nghe');
 const ecosystemSection = document.getElementById('he-sinh-thai');
 if (technologyCentersSection && ecosystemSection) {
@@ -9848,11 +9477,11 @@ function getPresentationDeckInView() {
     })[0] || null;
 }
 
-const presentationSections = ['phap-ly', 'trung-tam-cong-nghe', 'he-sinh-thai', 'noi-dung', 'nang-luc', 'thuc-trang', 'giai-phap', 'du-an']
+const presentationSections = ['phap-ly', 'trung-tam-cong-nghe', 'he-sinh-thai', 'nang-luc', 'thuc-trang', 'giai-phap', 'du-an']
   .map(id => document.getElementById(id))
   .filter(Boolean);
 
-const scrollChapters = ['home', 'gioi-thieu', 'phap-ly', 'trung-tam-cong-nghe', 'he-sinh-thai', 'noi-dung', 'nang-luc', 'thuc-trang', 'giai-phap', 'du-an', 'doi-tac', 'lien-he']
+const scrollChapters = ['home', 'gioi-thieu', 'phap-ly', 'trung-tam-cong-nghe', 'he-sinh-thai', 'nang-luc', 'thuc-trang', 'giai-phap', 'du-an', 'doi-tac', 'lien-he']
   .map(id => document.getElementById(id))
   .filter(Boolean);
 
